@@ -2,23 +2,24 @@
 
 Un pequeño universo para conversar, pensar y construir proyectos.
 
-## Incluye
-- **Charla general y por proyecto:** las conversaciones se guardan separadas para no mezclar contextos.
-- **Memoria consultable:** busca palabras y recupera coincidencias entre notas, tareas, recuerdos y mensajes anteriores.
-- **Continuidad del proyecto:** vista de actividad reciente, notas, tareas y botón para volver a hablar del proyecto.
-- **Respaldo:** exporta e importa los datos como JSON desde Trabajo.
-- **Persistencia local:** todo se guarda en localStorage del navegador.
+## IA conversacional local
+- Usa **SmolLM2-360M-Instruct** mediante Transformers.js en el navegador.
+- No requiere clave API, tarjeta ni suscripción.
+- El modelo se descarga la primera vez que envías un mensaje y el navegador puede conservarlo en caché.
+- La generación se ejecuta localmente en el dispositivo (WASM/CPU). Tus mensajes no se envían a un servidor de inferencia.
+- La primera descarga requiere internet. El uso posterior puede funcionar sin conexión si el navegador conservó todos los archivos del modelo.
 
-## Limitaciones importantes
-Esta versión todavía **no tiene conectado un modelo de IA**. El buscador de memoria recupera coincidencias por palabras; no comprende semánticamente ni genera respuestas. La memoria no se sincroniza entre dispositivos. Exporta respaldos periódicos desde Trabajo.
-
-La personalidad del personaje debe permanecer integrada en su comportamiento, no convertirse en un ajuste del usuario.
+## Memoria y proyectos
+- Charla general y conversaciones separadas por proyecto.
+- Antes de responder, L-a recibe el contexto del proyecto, notas, tareas y coincidencias de recuerdos.
+- Memoria consultable por palabras.
+- Respaldo JSON para exportar e importar los datos.
+- Persistencia local en el navegador; no hay sincronización entre dispositivos.
 
 ## Ejecutar
-Abre index.html o publica el repositorio con GitHub Pages. Google Fonts requiere conexión; hay fuentes de respaldo.
+Publica el repositorio con GitHub Pages o sirve la carpeta desde un servidor web local. Se necesita conexión la primera vez para cargar Transformers.js y descargar el modelo desde Hugging Face.
 
-## Próximas piezas
-1. Conectar un motor conversacional compatible con el entorno elegido.
-2. Entregar al modelo el resumen y recuerdos relevantes del proyecto antes de cada respuesta.
-3. Crear resúmenes automáticos de continuidad y gestión de archivos por proyecto.
-4. Añadir cifrado/sincronización si se decide incorporar almacenamiento remoto.
+## Requisitos y límites
+El modelo es pequeño para intentar funcionar en equipos modestos, pero **4 GB de RAM es muy justo**: puede tardar bastante, fallar por falta de memoria o producir respuestas sencillas. Cierra pestañas y programas pesados. La calidad y el español son más limitados que en modelos grandes. No es un servicio en la nube ni tiene acceso automático a internet.
+
+La personalidad de L-a forma parte de su comportamiento y no es un ajuste del usuario.
