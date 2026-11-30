@@ -1,7 +1,7 @@
 import { pipeline, env } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2";
 env.allowLocalModels = false;
 env.useBrowserCache = true;
-const MODEL_ID = "onnx-community/SmolLM2-360M-Instruct";
+const MODEL_ID = "onnx-community/Qwen2.5-0.5B-Instruct";
 let localGenerator = null, modelLoading = null, sending = false;
 const STORE_KEY="la-space-v1";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
