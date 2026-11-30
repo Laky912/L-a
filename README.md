@@ -2,34 +2,23 @@
 
 Un pequeño universo para conversar, pensar y construir proyectos.
 
-## La idea
+## Incluye
+- **Charla general y por proyecto:** las conversaciones se guardan separadas para no mezclar contextos.
+- **Memoria consultable:** busca palabras y recupera coincidencias entre notas, tareas, recuerdos y mensajes anteriores.
+- **Continuidad del proyecto:** vista de actividad reciente, notas, tareas y botón para volver a hablar del proyecto.
+- **Respaldo:** exporta e importa los datos como JSON desde Trabajo.
+- **Persistencia local:** todo se guarda en localStorage del navegador.
 
-L-a no pretende parecer otro panel corporativo de inteligencia artificial. Su interfaz tiene una estética cálida, expresiva, con textura de papel, detalles dibujados y rincones que se sienten personales.
+## Limitaciones importantes
+Esta versión todavía **no tiene conectado un modelo de IA**. El buscador de memoria recupera coincidencias por palabras; no comprende semánticamente ni genera respuestas. La memoria no se sincroniza entre dispositivos. Exporta respaldos periódicos desde Trabajo.
 
-## Primeras áreas
-
-- **Charla:** espacio para escribir y conservar conversaciones.
-- **Trabajo:** crea proyectos independientes.
-- **Memoria por proyecto:** notas, decisiones e información que quieras conservar.
-- **Pequeños pasos:** tareas sencillas asociadas a cada proyecto.
-- **Persistencia local:** los datos se guardan en el navegador del dispositivo mediante localStorage.
-
-## Estado actual
-
-Esta primera entrega es la base visual y funcional de la experiencia. El motor que genera respuestas conversacionales todavía no está conectado. La interfaz no finge que exista una IA funcionando: por ahora permite guardar mensajes, crear proyectos, añadir recuerdos y organizar tareas.
-
-La persistencia actual es local al navegador. No sincroniza entre dispositivos ni sustituye una copia de seguridad.
+La personalidad del personaje debe permanecer integrada en su comportamiento, no convertirse en un ajuste del usuario.
 
 ## Ejecutar
-
-Abre `index.html` en un navegador o publica el repositorio con GitHub Pages. La fuente DM Sans / Playfair Display usa Google Fonts; si no hay conexión, el navegador utilizará fuentes de respaldo.
+Abre index.html o publica el repositorio con GitHub Pages. Google Fonts requiere conexión; hay fuentes de respaldo.
 
 ## Próximas piezas
-
-1. Conectar el motor conversacional elegido.
-2. Construir memoria contextual por proyecto para resumir y recuperar decisiones.
-3. Permitir archivos y recursos dentro de cada proyecto.
-4. Añadir exportación e importación de datos.
-5. Diseñar la continuidad entre Charla y Trabajo sin perder el hilo.
-
-La personalidad del personaje debe mantenerse integrada en el comportamiento del producto, no convertirse en un ajuste de usuario.
+1. Conectar un motor conversacional compatible con el entorno elegido.
+2. Entregar al modelo el resumen y recuerdos relevantes del proyecto antes de cada respuesta.
+3. Crear resúmenes automáticos de continuidad y gestión de archivos por proyecto.
+4. Añadir cifrado/sincronización si se decide incorporar almacenamiento remoto.
