@@ -1,3 +1,8 @@
+import { pipeline, env } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2";
+env.allowLocalModels = false;
+env.useBrowserCache = true;
+const MODEL_ID = "onnx-community/SmolLM2-360M-Instruct";
+let localGenerator = null, modelLoading = null, sending = false;
 const STORE_KEY="la-space-v1";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const initial={projects:[],messages:[],memories:[]};
@@ -17,7 +22,50 @@ function findMemory(query){const words=query.toLowerCase().normalize("NFD").repl
 function renderMemoryResults(query){const host=$("#memoryResults");if(!query.trim()){host.innerHTML="";return}const hits=findMemory(query);host.innerHTML='<div class="memory-results-title">ENCONTRÉ ESTO EN TUS RECUERDOS</div>'+(hits.length?hits.map(h=>'<button class="memory-hit" data-memory-project="'+safe(h.id)+'"><span>'+safe(h.kind)+' · '+safe(h.project)+'</span><b>'+safe(h.text.slice(0,180))+'</b></button>').join(""):'<div class="memory-empty">No encontré coincidencias guardadas con esas palabras.</div>');$$("[data-memory-project]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.memoryProject;if(id!=="all"&&getProject(id)){chatProjectId=id;renderChatPicker();renderMessages();$("#memorySearch").value="";$("#memoryResults").innerHTML=""}}))}
 $("#memorySearch").addEventListener("input",e=>renderMemoryResults(e.target.value));
 $("#chatProjectSelect").addEventListener("change",e=>{chatProjectId=e.target.value;renderMessages()});
-$("#chatForm").addEventListener("submit",e=>{e.preventDefault();const input=$("#chatInput"),text=input.value.trim();if(!text)return;const message={role:"user",text,at:Date.now()};if(chatProjectId==="all")state.messages.push(message);else{const p=getProject(chatProjectId);if(p)p.messages.push(message);else state.messages.push(message)}persist();renderMessages();input.value="";input.style.height="auto";});
+async function getLocalGenerator(){
+ if(localGenerator)return localGenerator;
+ if(modelLoading)return modelLoading;
+ modelLoading=(async()=>{
+  setModelStatus("Descargando IA · primera vez…");
+  try{
+   localGenerator=await pipeline("text-generation",MODEL_ID,{dtype:"q4",device:"wasm",progress_callback:(p)=>{
+    if(p.status==="progress"&&p.file)setModelStatus("Descargando "+p.file.split("/").pop()+" · "+Math.round(p.progress||0)+"%");
+    else if(p.status==="done")setModelStatus("Preparando el modelo…");
+   }});
+   setModelStatus("IA local lista · sin conexión");return localGenerator;
+  }catch(err){localGenerator=null;setModelStatus("No se pudo cargar · revisa conexión/memoria");throw err}
+  finally{modelLoading=null}
+ })();return modelLoading;
+}
+function setModelStatus(value){const el=$("#modelStatus");if(el)el.textContent=value}
+function buildPromptMessages(){
+ const p=chatProjectId==="all"?null:getProject(chatProjectId);
+ const memoryQuery=currentMessages().slice(-4).map(m=>m.text).join(" ");
+ const memories=findMemory(memoryQuery).filter(x=>!p||x.id===p.id).slice(0,4);
+ const projectContext=p?["PROYECTO: "+p.name,p.description?"DESCRIPCIÓN: "+p.description:"","NOTAS: "+p.notes.slice(0,8).map(n=>n.text).join(" | "),"TAREAS: "+p.tasks.slice(0,8).map(t=>(t.done?"[hecho] ":"[pendiente] ")+t.text).join(" | ")].filter(Boolean).join("\n"):"";
+ const memoryContext=memories.length?"RECUERDOS RELACIONADOS:\n"+memories.map(m=>"- "+m.kind+" ("+m.project+"): "+m.text).join("\n"):"";
+ const system="Eres L-a, una asistente con identidad femenina y personalidad propia: dulce, curiosa, natural, expresiva, un poco traviesa y profesional cuando hace falta. Hablas español salvo que te pidan otro idioma. No te presentes espontáneamente como IA ni repitas que eres artificial; si te preguntan directamente, responde con honestidad. Sé cercana sin exagerar. No inventes recuerdos: usa solo el contexto recibido. Si no sabes algo, dilo. Responde de forma clara y útil.\n"+projectContext+"\n"+memoryContext;
+ return [{role:"system",content:system},...currentMessages().slice(-10).map(m=>({role:m.role==="assistant"?"assistant":"user",content:m.text}))];
+}
+async function sendChatMessage(text){
+ if(sending)return;sending=true;const input=$("#chatInput"),send=$("#chatForm button[type=submit]");send.disabled=true;input.disabled=true;
+ const bucket=chatProjectId==="all"?state.messages:(getProject(chatProjectId)?.messages||state.messages);
+ bucket.push({role:"user",text,at:Date.now()});persist();renderMessages();
+ const pending=document.createElement("article");pending.className="message assistant";pending.id="thinkingMessage";pending.textContent="Déjame pensar un poquito…";$("#chatMessages").append(pending);
+ try{
+  const generator=await getLocalGenerator();setModelStatus("L-a está pensando…");
+  const result=await generator(buildPromptMessages(),{max_new_tokens:180,temperature:0.7,do_sample:true,repetition_penalty:1.12});
+  let answer=result?.[0]?.generated_text;if(Array.isArray(answer)){const last=answer[answer.length-1];answer=typeof last==="string"?last:last?.content}
+  if(typeof answer!=="string"||!answer.trim())throw new Error("El modelo no devolvió texto.");
+  bucket.push({role:"assistant",text:answer.trim(),at:Date.now()});persist();renderMessages();setModelStatus("IA local lista · sin conexión");
+ }catch(err){
+  $("#thinkingMessage")?.remove();const msg=err?.message||"";
+  const friendly="No pude generar una respuesta. "+(msg.toLowerCase().includes("memory")?"Tu equipo puede quedarse corto de memoria; cierra otras pestañas e inténtalo otra vez.":"Comprueba tu conexión para descargar el modelo y vuelve a intentarlo.");
+  bucket.push({role:"assistant",text:friendly,at:Date.now()});persist();renderMessages();
+ }finally{sending=false;send.disabled=false;input.disabled=false;input.focus()}
+}
+$("#chatForm").addEventListener("submit",e=>{e.preventDefault();const input=$("#chatInput"),text=input.value.trim();if(!text||sending)return;input.value="";input.style.height="auto";sendChatMessage(text)});
+
 $("#chatInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("#chatForm").requestSubmit()}});
 $("#chatInput").addEventListener("input",e=>{e.target.style.height="auto";e.target.style.height=Math.min(e.target.scrollHeight,130)+"px"});
 $("#saveChatNote").addEventListener("click",()=>{const text=prompt("¿Qué quieres conservar de esta charla?");if(!text?.trim())return;const memory={text:text.trim(),at:Date.now(),projectId:chatProjectId==="all"?null:chatProjectId};if(memory.projectId)getProject(memory.projectId)?.notes.unshift(memory);else state.memories.unshift(memory);persist();alert("Quedó guardado en tus recuerdos.");});
