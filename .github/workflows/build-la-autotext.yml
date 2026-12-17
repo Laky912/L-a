@@ -1,4 +1,4 @@
-name: Build L-A AutoText
+name: Build L-A AutoText (Minecraft 1.20)
 on:
   push:
     paths:
@@ -32,6 +32,6 @@ jobs:
       - name: Upload mod JAR
         uses: actions/upload-artifact@v4
         with:
-          name: L-A-AutoText-1.20.1
+          name: L-A-AutoText-1.20
           path: minecraft-autotext/build/libs/*[!sources].jar
           if-no-files-found: error
