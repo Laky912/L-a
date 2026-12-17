@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "la_autotext",
+  "version": "${version}",
+  "name": "L-A AutoText",
+  "description": "Five configurable AutoText slots with an in-game menu.",
+  "authors": ["Laky912"],
+  "environment": "client",
+  "entrypoints": { "client": ["dev.laky.laautotext.LAAutoTextClient"] },
+  "depends": { "fabricloader": ">=0.15.0", "minecraft": "~1.20.1", "java": ">=17", "fabric-api": "*" }
+}
