@@ -1,4 +1,4 @@
-name: Build Webhook Clicker EXE
+name: Build Webhook Clicker EXE (Windows)
 
 on:
   workflow_dispatch:
