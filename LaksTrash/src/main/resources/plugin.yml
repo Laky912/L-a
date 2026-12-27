@@ -1,7 +1,7 @@
 name: LaksTrash
 version: 1.0.0
 main: me.lakstrash.LaksTrash
-api-version: '26.2'
+api-version: '1.21.11'
 author: Laky912
 description: Limpieza automática de objetos del suelo para reducir entidades innecesarias.
 commands:
