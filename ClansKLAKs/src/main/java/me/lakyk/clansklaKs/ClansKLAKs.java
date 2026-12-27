@@ -7,6 +7,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.*;
 import org.bukkit.event.*;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.inventory.*;
 import org.bukkit.event.player.*;
 import org.bukkit.inventory.*;
@@ -245,7 +246,7 @@ public final class ClansKLAKs extends JavaPlugin implements Listener, CommandExe
             String kc=clanOf(killer.getUniqueId());
             if(kc!=null && (vc==null||!kc.equalsIgnoreCase(vc)||getConfig().getBoolean("points.kill-own-clan",false))) {
                 int gain=getConfig().getInt("points.kill",5); data.set(path(kc,"points"),Math.max(0,data.getInt(path(kc,"points"))+gain));
-                data.set(path(kc,"kills"),data.getInt(path(kc,"kills"))+1); tell(killer,"kill","{points}",String.valueOf(gain)); tell(killer,"kill","{victim}",victim.getName());
+                data.set(path(kc,"kills"),data.getInt(path(kc,"kills"))+1); killer.sendMessage(msg("kill").replace("{points}",String.valueOf(gain)).replace("{victim}",victim.getName()));
             }
         }
         if(vc!=null){int loss=getConfig().getInt("points.death-loss",2); data.set(path(vc,"points"),Math.max(0,data.getInt(path(vc,"points"))-loss)); tell(victim,"death","{points}",String.valueOf(loss));}
