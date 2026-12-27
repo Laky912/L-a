@@ -1,0 +1,24 @@
+name: Build ClansKLAKs
+on:
+  push:
+    paths:
+      - 'ClansKLAKs/**'
+      - '.github/workflows/clansklaks.yml'
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - name: Build ClansKLAKs
+        run: mvn -B -f ClansKLAKs/pom.xml clean package
+      - name: Upload ClansKLAKs JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: ClansKLAKs-1.0.0
+          path: ClansKLAKs/target/ClansKLAKs-1.0.0.jar
