@@ -1,0 +1,22 @@
+# LaksTrash - BASURERO
+# Los tiempos están expresados en segundos.
+
+prefix: "&8[&cBASURERO&8] &7"
+
+cleanup:
+  enabled: true
+  interval-seconds: 300
+  warning-seconds: [60, 30, 10, 5, 4, 3, 2, 1]
+  remove-dropped-items: true
+  remove-xp-orbs: false
+  remove-arrows: false
+  remove-mob-drops-only: false
+
+messages:
+  warning: "&eLa limpieza comenzará en &c{time}&e segundos."
+  cleaned: "&aSe han eliminado &f{items} &aobjetos del suelo."
+  nothing: "&7No había objetos que limpiar."
+  reloaded: "&aConfiguración recargada."
+  status: "&7Limpieza automática: &f{enabled}&7. Próxima limpieza en: &f{time}s"
+  no-permission: "&cNo tienes permiso para usar este comando."
+  usage: "&7Uso: &f/lakstrash <clear|reload|status>"
