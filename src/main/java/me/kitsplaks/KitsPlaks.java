@@ -42,12 +42,31 @@ public final class KitsPlaks extends JavaPlugin implements Listener {
         if (!kitsFile.exists()) try { getDataFolder().mkdirs(); kitsFile.createNewFile(); } catch (Exception ex) { getLogger().severe("No se pudo crear kits.yml: " + ex.getMessage()); }
         kits = YamlConfiguration.loadConfiguration(kitsFile);
         getServer().getPluginManager().registerEvents(this, this);
-        getLogger().info("KitsPlaks habilitado: 7 kits precargados.");
+        getLogger().info("KitsPlaks habilitado: 8 kits precargados.");
     }
 
-    @Override public void onDisable() { saveKits(); }
+    @Override public void onDisable() { saveKits(); saveCooldowns(); }
 
     private void saveKits() { try { kits.save(kitsFile); } catch (Exception ex) { getLogger().severe("No se pudo guardar kits.yml: " + ex.getMessage()); } }
+    private void loadCooldowns() {
+        for (String uuidText : cooldownData.getKeys(false)) {
+            try {
+                UUID uuid = UUID.fromString(uuidText);
+                ConfigurationSection section = cooldownData.getConfigurationSection(uuidText);
+                if (section == null) continue;
+                Map<String, Long> values = new HashMap<>();
+                for (String id : section.getKeys(false)) values.put(id, section.getLong(id));
+                cooldowns.put(uuid, values);
+            } catch (IllegalArgumentException ignored) { getLogger().warning("UUID inválido en cooldowns.yml: " + uuidText); }
+        }
+    }
+    private void saveCooldowns() {
+        for (Map.Entry<UUID, Map<String, Long>> player : cooldowns.entrySet())
+            for (Map.Entry<String, Long> entry : player.getValue().entrySet())
+                cooldownData.set(player.getKey() + "." + entry.getKey(), entry.getValue());
+        try { cooldownData.save(cooldownsFile); }
+        catch (Exception ex) { getLogger().severe("No se pudo guardar cooldowns.yml: " + ex.getMessage()); }
+    }
     private String color(String input) {
         Matcher m = HEX.matcher(input); StringBuffer out = new StringBuffer();
         while (m.find()) m.appendReplacement(out, "§x§" + m.group(1).chars().mapToObj(c -> String.valueOf((char)c)).reduce((a,b) -> a + "§" + b).orElse(""));
@@ -118,8 +137,8 @@ public final class KitsPlaks extends JavaPlugin implements Listener {
         String desc = getConfig().getString(path + "description", "&7Kit de combate.");
         boolean configured = kits.isItemStack("kits." + id + ".shulker");
         String permission = getConfig().getString(path + "permission", "");
-        boolean allowed = permission.isBlank() || p.hasPermission(permission) || p.hasPermission("kitsplaks.admin");
-        long remaining = remaining(p.getUniqueId(), id);
+        boolean allowed = p.isOp() || permission.isBlank() || p.hasPermission(permission) || p.hasPermission("kitsplaks.admin");
+        long remaining = p.isOp() ? 0 : remaining(p.getUniqueId(), id);
         List<String> lore = new ArrayList<>(); lore.add(""); lore.add("&8&m━━━━━━━━━━━━━━━━━━"); lore.add(desc); lore.add("");
         lore.add("&8◆ &fEstado: " + (!configured ? "&cSin configurar" : !allowed ? "&cBloqueado" : remaining > 0 ? "&eEn recarga" : "&aDisponible"));
         lore.add("&8◆ &fCooldown: &b" + format(getConfig().getLong(path + "cooldown-seconds", 3600)));
@@ -150,7 +169,7 @@ public final class KitsPlaks extends JavaPlugin implements Listener {
         String path = "kits." + id + ".";
         if (!kits.isItemStack("kits." + id + ".shulker")) { send(p, "not-configured"); return; }
         String permission = getConfig().getString(path + "permission", "");
-        if (!permission.isBlank() && !p.hasPermission(permission) && !p.hasPermission("kitsplaks.admin")) { send(p, "no-permission"); return; }
+        if (!p.isOp() && !permission.isBlank() && !p.hasPermission(permission) && !p.hasPermission("kitsplaks.admin")) { send(p, "no-permission"); return; }
         long remaining = remaining(p.getUniqueId(), id);
         if (remaining > 0) { p.sendMessage(component(msg("prefix") + msg("cooldown").replace("%time%", format(remaining)))); return; }
         if (p.getInventory().firstEmpty() == -1) { send(p, "inventory-full"); return; }
