@@ -1,0 +1,30 @@
+# ClansKLAKs - Personaliza aquí el comportamiento general.
+prefix: "&8[&6CLANES&8] &7"
+clan:
+  min-name-length: 3
+  max-name-length: 16
+  max-members: 20
+  max-allies: 5
+  max-enemies: 10
+  create-cost: 0
+  friendly-fire: false
+points:
+  kill: 5
+  death-loss: 2
+  kill-own-clan: false
+home:
+  enabled: true
+  teleport-delay-seconds: 0
+  warmup-cancel-on-move: true
+  cooldown-seconds: 30
+chat:
+  format: "&8[&6{clan}&8] &e{player}&7: &f{message}"
+  default-mode: false
+gui:
+  title: "&8Clan &8» &6Menú principal"
+  size: 54
+  filler: BLACK_STAINED_GLASS_PANE
+settings:
+  allow-ally-fire: false
+  prevent-friendly-damage: true
+  log-war-kills: true
