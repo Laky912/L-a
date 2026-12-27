@@ -1,0 +1,23 @@
+name: KitsPlaks
+version: 1.0.0
+main: me.kitsplaks.KitsPlaks
+api-version: '26.2'
+author: Laky912
+description: Sistema de kits con shulkers completas, GUI RGB y cooldowns.
+commands:
+  kits:
+    description: Abre el selector de kits.
+    usage: /kits
+  kit:
+    description: Reclama un kit.
+    usage: /kit <nombre>
+  setkit:
+    description: Guarda la shulker que tienes en la mano como kit.
+    usage: /setkit <nombre>
+permissions:
+  kitsplaks.admin:
+    description: Permite configurar KitsPlaks.
+    default: op
+  kitsplaks.kit.*:
+    description: Permite reclamar todos los kits.
+    default: false
