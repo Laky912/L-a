@@ -34,6 +34,8 @@ public final class KitsPlaks extends JavaPlugin implements Listener {
     private NamespacedKey kitKey;
     private File kitsFile;
     private YamlConfiguration kits;
+    private File cooldownsFile;
+    private YamlConfiguration cooldownData;
 
     @Override public void onEnable() {
         saveDefaultConfig();
@@ -41,6 +43,9 @@ public final class KitsPlaks extends JavaPlugin implements Listener {
         kitsFile = new File(getDataFolder(), "kits.yml");
         if (!kitsFile.exists()) try { getDataFolder().mkdirs(); kitsFile.createNewFile(); } catch (Exception ex) { getLogger().severe("No se pudo crear kits.yml: " + ex.getMessage()); }
         kits = YamlConfiguration.loadConfiguration(kitsFile);
+        cooldownsFile = new File(getDataFolder(), "cooldowns.yml");
+        cooldownData = YamlConfiguration.loadConfiguration(cooldownsFile);
+        loadCooldowns();
         getServer().getPluginManager().registerEvents(this, this);
         getLogger().info("KitsPlaks habilitado: 8 kits precargados.");
     }
