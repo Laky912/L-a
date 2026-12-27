@@ -1,0 +1,18 @@
+name: LaksTrash
+version: 1.0.0
+main: me.lakstrash.LaksTrash
+api-version: '26.2'
+author: Laky912
+description: Limpieza automática de objetos del suelo para reducir entidades innecesarias.
+commands:
+  lakstrash:
+    description: Administra el sistema de limpieza de LaksTrash.
+    usage: /lakstrash <clear|reload|status>
+    aliases: [trash]
+permissions:
+  lakstrash.admin:
+    description: Permite administrar LaksTrash.
+    default: op
+  lakstrash.notify:
+    description: Recibe los avisos de limpieza.
+    default: true
