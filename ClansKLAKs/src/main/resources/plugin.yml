@@ -1,0 +1,14 @@
+name: ClansKLAKs
+version: 1.0.0
+main: me.lakyk.clansklaKs.ClansKLAKs
+api-version: '1.21.11'
+author: Laky912
+description: Sistema completo de clanes con GUI, guerras y estadísticas.
+commands:
+  clan:
+    description: Sistema de clanes.
+    aliases: [clanes, clans]
+permissions:
+  clansklaks.admin:
+    default: op
+    description: Administración del plugin.
