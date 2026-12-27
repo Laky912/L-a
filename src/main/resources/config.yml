@@ -7,65 +7,73 @@ menu:
   info-material: NETHER_STAR
   info-name: '&#D9A7FF&l✦ SELECTOR DE KITS'
   info-lore:
-    - '&7Selecciona tu equipamiento.'
-    - '&7Cada kit entrega su shulker completa.'
+    - '&7Kits exclusivos de rangos.'
+    - '&7Un reclamo cada 24 horas.'
+    - '&7Los OP no tienen cooldown.'
   kit-slots:
-    SPARK: 20
-    VOLTEX: 21
-    ELITE: 22
-    VOLTEX+: 23
-    GHOST: 24
-    HYPER: 30
-    PRIME: 32
+    NOVA: 19
+    ORION: 20
+    ASTRAL: 21
+    ECLIPSE: 22
+    VANTA: 23
+    VANTA+: 24
+    ETERNAL: 25
+    PRIME: 31
   footer-slot: 49
   footer-material: AMETHYST_SHARD
   footer-name: '&#B78AFF&l✦ VANTAMC'
 kits:
-  SPARK:
-    material: CYAN_DYE
-    name: '&#00E5FF&l✦ SPARK'
-    description: '&7El comienzo de tu poder.'
-    cooldown-seconds: 3600
-    permission: ''
-  VOLTEX:
+  NOVA:
     material: LIGHT_BLUE_DYE
-    name: '&#36BFFF&l⚡ VOLTEX'
-    description: '&7Energía para dominar el combate.'
-    cooldown-seconds: 3600
-    permission: ''
-  ELITE:
-    material: PURPLE_DYE
-    name: '&#C084FC&l✧ ELITE'
-    description: '&7Distinción y poder.'
-    cooldown-seconds: 3600
-    permission: ''
-  VOLTEX+:
+    name: '&#55DDFB&l✦ NOVA'
+    description: '&7Equipamiento exclusivo NOVA.'
+    cooldown-seconds: 86400
+    permission: 'kitsplaks.kit.nova'
+  ORION:
     material: BLUE_DYE
-    name: '&#527BFF&l⚡ VOLTEX+'
-    description: '&7Una descarga superior.'
-    cooldown-seconds: 3600
-    permission: ''
-  GHOST:
-    material: GRAY_DYE
-    name: '&#B8C0CC&l☠ GHOST'
-    description: '&7Domina desde las sombras.'
-    cooldown-seconds: 3600
-    permission: ''
-  HYPER:
+    name: '&#5594FF&l✦ ORION'
+    description: '&7Equipamiento exclusivo ORION.'
+    cooldown-seconds: 86400
+    permission: 'kitsplaks.kit.orion'
+  ASTRAL:
+    material: AMETHYST_SHARD
+    name: '&#B68BFF&l✧ ASTRAL'
+    description: '&7Equipamiento exclusivo ASTRAL.'
+    cooldown-seconds: 86400
+    permission: 'kitsplaks.kit.astral'
+  ECLIPSE:
+    material: PURPLE_DYE
+    name: '&#8E55D9&l☾ ECLIPSE'
+    description: '&7Equipamiento exclusivo ECLIPSE.'
+    cooldown-seconds: 86400
+    permission: 'kitsplaks.kit.eclipse'
+  VANTA:
+    material: BLACK_DYE
+    name: '&#A58BCB&l✦ VANTA'
+    description: '&7Equipamiento exclusivo VANTA.'
+    cooldown-seconds: 86400
+    permission: 'kitsplaks.kit.vanta'
+  VANTA+:
     material: MAGENTA_DYE
-    name: '&#FF62D2&l✹ HYPER'
-    description: '&7Velocidad y agresividad.'
-    cooldown-seconds: 3600
-    permission: ''
+    name: '&#D68AFF&l✦ VANTA+'
+    description: '&7Equipamiento exclusivo VANTA+.'
+    cooldown-seconds: 86400
+    permission: 'kitsplaks.kit.vanta-plus'
+  ETERNAL:
+    material: ENCHANTED_GOLDEN_APPLE
+    name: '&#FFD875&l✧ ETERNAL'
+    description: '&7Equipamiento exclusivo ETERNAL.'
+    cooldown-seconds: 86400
+    permission: 'kitsplaks.kit.eternal'
   PRIME:
-    material: YELLOW_DYE
-    name: '&#FFD45C&l★ PRIME'
-    description: '&7Una categoría superior.'
-    cooldown-seconds: 3600
-    permission: ''
+    material: NETHER_STAR
+    name: '&#FFE58A&l★ PRIME'
+    description: '&7Equipamiento exclusivo PRIME.'
+    cooldown-seconds: 86400
+    permission: 'kitsplaks.kit.prime'
 messages:
   prefix: '&#B78AFF&lKitsPlaks &8» '
-  no-permission: '&cNo tienes permiso para hacer eso.'
+  no-permission: '&cNo tienes permiso para reclamar este kit.'
   player-only: '&cEste comando solo puede usarlo un jugador.'
   unknown-kit: '&cEse kit no existe.'
   not-configured: '&cEste kit todavía no tiene una shulker asignada.'
