@@ -170,14 +170,17 @@ public final class KitsPlaks extends JavaPlugin implements Listener {
         if (!kits.isItemStack("kits." + id + ".shulker")) { send(p, "not-configured"); return; }
         String permission = getConfig().getString(path + "permission", "");
         if (!p.isOp() && !permission.isBlank() && !p.hasPermission(permission) && !p.hasPermission("kitsplaks.admin")) { send(p, "no-permission"); return; }
-        long remaining = remaining(p.getUniqueId(), id);
+        long remaining = p.isOp() ? 0 : remaining(p.getUniqueId(), id);
         if (remaining > 0) { p.sendMessage(component(msg("prefix") + msg("cooldown").replace("%time%", format(remaining)))); return; }
         if (p.getInventory().firstEmpty() == -1) { send(p, "inventory-full"); return; }
         ItemStack shulker = kits.getItemStack("kits." + id + ".shulker");
         if (shulker == null || shulker.getType().isAir()) { send(p, "not-configured"); return; }
         p.getInventory().addItem(shulker.clone());
-        long seconds = Math.max(0, getConfig().getLong(path + "cooldown-seconds", 3600));
-        cooldowns.computeIfAbsent(p.getUniqueId(), k -> new HashMap<>()).put(id, System.currentTimeMillis() + seconds * 1000L);
+        long seconds = Math.max(0, Math.min(172800, getConfig().getLong(path + "cooldown-seconds", 86400)));
+        if (!p.isOp()) {
+            cooldowns.computeIfAbsent(p.getUniqueId(), k -> new HashMap<>()).put(id, System.currentTimeMillis() + seconds * 1000L);
+            saveCooldowns();
+        }
         p.sendMessage(component(msg("prefix") + msg("claimed").replace("%kit%", id)));
         if (p.getOpenInventory().getTopInventory().getHolder() == null) Bukkit.getScheduler().runTask(this, () -> { if (p.isOnline()) openMenu(p); });
     }
