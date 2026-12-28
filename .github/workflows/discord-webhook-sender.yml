@@ -21,14 +21,15 @@ jobs:
       - name: Compile Windows application
         shell: pwsh
         run: |
-          $source = "DiscordWebhookSender/Program.cs"
-          $output = "DiscordWebhookSender.exe"
-          $compiler = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          $source = Join-Path $PWD "DiscordWebhookSender\Program.cs"
+          $output = Join-Path $PWD "DiscordWebhookSender.exe"
+          if (!(Test-Path -LiteralPath $source)) { throw "No se encontró el código fuente: $source" }
+          $compiler = Join-Path $env:WINDIR "Microsoft.NET\Framework64\v4.0.30319\csc.exe"
           if (!(Test-Path $compiler)) {
-            $compiler = "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe"
+            $compiler = Join-Path $env:WINDIR "Microsoft.NET\Framework\v4.0.30319\csc.exe"
           }
           if (!(Test-Path $compiler)) { throw "No se encontró el compilador C# de .NET Framework." }
-          & $compiler /nologo /target:winexe /optimize+ /out:$output /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.Net.Http.dll $source
+          & $compiler /nologo /target:winexe /optimize+ "/out:$output" /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.Net.Http.dll $source
           if ($LASTEXITCODE -ne 0) { throw "La compilación ha fallado." }
           if (!(Test-Path $output)) { throw "No se generó el EXE." }
 
