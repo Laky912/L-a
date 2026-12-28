@@ -1,0 +1,41 @@
+name: Build Discord Webhook Sender EXE
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "DiscordWebhookSender/**"
+      - ".github/workflows/discord-webhook-sender.yml"
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile Windows application
+        shell: pwsh
+        run: |
+          $source = "DiscordWebhookSender/Program.cs"
+          $output = "DiscordWebhookSender.exe"
+          $compiler = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          if (!(Test-Path $compiler)) {
+            $compiler = "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe"
+          }
+          if (!(Test-Path $compiler)) { throw "No se encontró el compilador C# de .NET Framework." }
+          & $compiler /nologo /target:winexe /optimize+ /out:$output /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.Net.Http.dll $source
+          if ($LASTEXITCODE -ne 0) { throw "La compilación ha fallado." }
+          if (!(Test-Path $output)) { throw "No se generó el EXE." }
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: DiscordWebhookSender-Windows
+          path: DiscordWebhookSender.exe
+          if-no-files-found: error
+          retention-days: 14
