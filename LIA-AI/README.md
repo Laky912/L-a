@@ -35,9 +35,9 @@ python main.py
 
 - Menciona a LIA o usa `!lia tu pregunta`.
 - `/lia`: conversación mediante slash command.
-- `/recordar`: guarda un dato en la memoria global compartida.
+- `/recordar`: guarda un dato en la memoria global compartida (requiere permiso Gestionar servidor).
 - `/memoria`: consulta los recuerdos compartidos.
-- `/olvidar`: elimina un recuerdo usando su número.
+- `/olvidar`: elimina un recuerdo usando su número (requiere permiso Gestionar servidor).
 - `!ayuda`: muestra los comandos.
 
 ## Cómo funciona la memoria
