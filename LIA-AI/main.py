@@ -121,6 +121,7 @@ async def lia_command(interaction: discord.Interaction, mensaje: str):
         await interaction.followup.send(f"No he podido responder: {type(exc).__name__}. Comprueba Gemini y sus límites.")
 
 @bot.tree.command(name="recordar", description="Guarda un recuerdo compartido para LIA")
+@app_commands.checks.has_permissions(manage_guild=True)
 @app_commands.describe(recuerdo="Información que todos los usuarios podrán utilizar al hablar con LIA")
 async def remember_command(interaction: discord.Interaction, recuerdo: str):
     memory.add_global_fact(recuerdo, interaction.user.display_name)
@@ -136,6 +137,7 @@ async def memory_command(interaction: discord.Interaction):
     await interaction.response.send_message("**Recuerdos globales de LIA:**\n" + text[:1800], ephemeral=True)
 
 @bot.tree.command(name="olvidar", description="Elimina un recuerdo global por su número")
+@app_commands.checks.has_permissions(manage_guild=True)
 @app_commands.describe(numero="Número que aparece en /memoria")
 async def forget_command(interaction: discord.Interaction, numero: int):
     removed = memory.delete_global_fact_by_number(numero)
