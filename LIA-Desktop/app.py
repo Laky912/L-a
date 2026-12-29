@@ -234,7 +234,8 @@ class LiaDesktop:
             self.root.after(0, lambda: self.finish_response(answer, None))
         except urllib.error.HTTPError as exc:
             detail = exc.read().decode("utf-8", errors="replace")[:700]
-            self.root.after(0, lambda d=detail: self.finish_response(None, f"Error de Gemini ({exc.code}): {d}"))
+            status_code = exc.code
+            self.root.after(0, lambda d=detail, code=status_code: self.finish_response(None, f"Error de Gemini ({code}): {d}"))
         except Exception as exc:
             self.root.after(0, lambda e=str(exc): self.finish_response(None, e))
 
