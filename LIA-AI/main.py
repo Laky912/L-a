@@ -99,8 +99,8 @@ async def on_message(message: discord.Message):
 
     async with message.channel.typing():
         try:
-            memory.add_message(message.channel.id, "Usuario " + message.author.display_name, question)
             answer = await ask_gemini(message.channel.id, message.author.display_name, question)
+            memory.add_message(message.channel.id, "Usuario " + message.author.display_name, question)
             memory.add_message(message.channel.id, "LIA", answer)
             await send_long(message.channel, answer)
         except Exception as exc:
@@ -112,10 +112,10 @@ async def on_message(message: discord.Message):
 async def lia_command(interaction: discord.Interaction, mensaje: str):
     await interaction.response.defer(thinking=True)
     try:
-        memory.add_message(interaction.channel_id, "Usuario " + interaction.user.display_name, mensaje)
         answer = await ask_gemini(interaction.channel_id, interaction.user.display_name, mensaje)
+        memory.add_message(interaction.channel_id, "Usuario " + interaction.user.display_name, mensaje)
         memory.add_message(interaction.channel_id, "LIA", answer)
-        await interaction.followup.send(answer[:1900])
+        await send_long(interaction.followup, answer)
     except Exception as exc:
         log.exception("Error en /lia")
         await interaction.followup.send(f"No he podido responder: {type(exc).__name__}. Comprueba Gemini y sus límites.")
