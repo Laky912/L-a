@@ -209,7 +209,7 @@ class LiaDesktop:
         self.input.bind("<Control-Return>", lambda _e: self.send_message())
         self.send_btn = self.button(row, "Enviar  ➤", self.send_message, primary=True)
         self.send_btn.pack(side="right", padx=(12, 0), fill="y")
-        self.label(composer, "Intro para enviar  ·  Ctrl + Intro para nueva línea", MUTED, 8).pack(anchor="w", pady=(8, 0))
+        self.label(composer, "Intro para enviar  ·  Ctrl + Intro para enviar", MUTED, 8).pack(anchor="w", pady=(8, 0))
 
     def refresh_chat(self):
         if not hasattr(self, "transcript") or not self.transcript.winfo_exists():
